@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novidades &amp; Atualizações — Hollow World</title>
+  <meta name="description" content="Acompanhe as atualizações, patch notes e novidades do servidor privado Hollow World." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand" aria-label="Hollow World Início">
+        <img src="assets/logo.jpg" alt="Hollow World Logo" class="nav-logo" />
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegação Principal">
+        <a href="index.html#inicio" class="nav-link">Início</a>
+        <a href="index.html#launcher" class="nav-link">Launcher</a>
+        <a href="index.html#classes" class="nav-link">Classes</a>
+        <a href="index.html#sobre" class="nav-link">Sobre</a>
+        <a href="index.html#faq" class="nav-link">Dúvidas</a>
+        <a href="novidades.html" class="nav-link active">Novidades</a>
+        <a href="https://wiki.shinigamiworld.com/wiki/ShinigamiWorld_Wiki" target="_blank" rel="noopener noreferrer" class="nav-link nav-wiki">
+          Wiki
+          <svg class="icon-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="server-pill" title="Status do Servidor Privado">
+          <span class="status-dot"></span>
+          <span>Servidor Online</span>
+        </div>
+        <button class="btn btn-primary btn-sm js-download-launcher" type="button">
+          <svg class="icon-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Baixar Launcher
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="news-page">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">CHANGELOG &amp; ATUALIZAÇÕES</span>
+        <h1 class="section-title">Novidades do Servidor</h1>
+        <p class="section-desc">
+          Acompanhe tudo o que já foi desenvolvido, ajustes de balanceamento e novas versões do Launcher do Hollow World.
+        </p>
+      </div>
+
+      <div class="news-list news-page-list">
+        <article class="news-card">
+          <div class="news-date">LANÇAMENTO • v1.0</div>
+          <h3>Launcher Oficial do Hollow World disponível!</h3>
+          <p>O instalador <strong>BleachOnline-Instalador.exe</strong> para Windows já está pronto. Baixe o Launcher na página inicial para se conectar diretamente ao nosso servidor privado sem depender de navegador.</p>
+        </article>
+
+        <article class="news-card">
+          <div class="news-date">SERVIDOR PRIVADO</div>
+          <h3>Abertura do Servidor para Amigos</h3>
+          <p>Progressão ajustada, eventos ativos, recrutamento de personagens clássicos e batalhas PvP para jogar em grupo.</p>
+        </article>
+
+        <article class="news-card">
+          <div class="news-date">CONFORMIDADE &amp; GUIAS</div>
+          <h3>Wiki Original &amp; Adequação LGPD</h3>
+          <p>Adicionamos páginas completas de <a href="privacidade.html" class="text-link">Privacidade (LGPD)</a>, <a href="termos.html" class="text-link">Termos de Uso</a> e <a href="direitos-autorais.html" class="text-link">Direitos Autorais</a> para maior transparência, além da integração com a <a href="https://wiki.shinigamiworld.com/wiki/ShinigamiWorld_Wiki" target="_blank" rel="noopener noreferrer" class="text-link">Wiki Oficial</a>.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.jpg" alt="Hollow World" class="footer-logo" />
+        <p>Servidor privado não comercial para jogar com os amigos. Baixe o Launcher oficial para Windows e desperte seu poder Hollow.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navegação</h4>
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#launcher">Baixar Launcher</a>
+        <a href="index.html#classes">Classes</a>
+        <a href="index.html#sobre">Sobre o Projeto</a>
+        <a href="index.html#faq">Dúvidas Frequentes</a>
+        <a href="novidades.html">Novidades</a>
+        <a href="https://wiki.shinigamiworld.com/wiki/ShinigamiWorld_Wiki" target="_blank" rel="noopener noreferrer">Wiki Original ↗</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Legal &amp; Privacidade</h4>
+        <a href="privacidade.html">Política de Privacidade (LGPD)</a>
+        <a href="termos.html">Termos de Uso do Servidor</a>
+        <a href="direitos-autorais.html">Direitos Autorais &amp; DMCA</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 Hollow World — Servidor Privado entre Amigos</span>
+        <span>Em conformidade com a LGPD (Lei nº 13.709/2018) e Marco Civil da Internet</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
