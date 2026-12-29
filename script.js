@@ -5,7 +5,7 @@
  * Cole abaixo o link direto do seu instalador .exe
  * (ex: GitHub Releases, Cloudflare R2, MediaFire, Google Drive).
  */
-const LAUNCHER_DOWNLOAD_URL = "https://github.com/umoliveiradev70/Hollow-world-multiplayer/releases/tag/v1.0.0";
+const LAUNCHER_DOWNLOAD_URL = "https://github.com/umoliveiradev70/Hollow-world-multiplayer/releases/download/v1.0.0/BleachOnline-Instalador.exe";
 
 /**
  * Hash SHA-256 oficial do instalador BleachOnline-Instalador.exe
