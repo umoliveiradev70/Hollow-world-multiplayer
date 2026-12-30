@@ -210,4 +210,173 @@ document.addEventListener("DOMContentLoaded", () => {
       cookieBanner.hidden = true;
     });
   }
+
+  // 7. Dynamic PROGRESSO.md Renderer (novidades.html)
+  const progressContainer = document.getElementById("progressContainer");
+  if (progressContainer) {
+    loadAndRenderProgress(progressContainer);
+  }
 });
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function formatInlineMarkdown(raw) {
+  let html = escapeHtml(raw);
+  // Markdown links: turn local file:/// links into clean code pills, external links into <a>
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+    if (url.startsWith("file:///")) {
+      return `<code class="progress-file">${label}</code>`;
+    }
+    if (/^https?:\/\//i.test(url)) {
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-link">${label}</a>`;
+    }
+    return label;
+  });
+  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+  html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  return html;
+}
+
+function renderListItems(items) {
+  if (!items.length) return "";
+  let html = '<ul class="progress-list">';
+  let i = 0;
+  while (i < items.length) {
+    const item = items[i];
+    html += `<li>${formatInlineMarkdown(item.text)}`;
+    const subItems = [];
+    while (i + 1 < items.length && items[i + 1].indent > item.indent) {
+      i++;
+      subItems.push(items[i]);
+    }
+    if (subItems.length) {
+      html += "<ul>";
+      for (const sub of subItems) {
+        html += `<li>${formatInlineMarkdown(sub.text)}</li>`;
+      }
+      html += "</ul>";
+    }
+    html += "</li>";
+    i++;
+  }
+  html += "</ul>";
+  return html;
+}
+
+function renderProgressMarkdown(mdText) {
+  const titleEl = document.getElementById("progressTitle");
+  const updatedEl = document.getElementById("progressUpdated");
+  const introEl = document.getElementById("progressIntro");
+  const container = document.getElementById("progressContainer");
+  if (!container) return;
+
+  const lines = mdText.replace(/\r\n/g, "\n").split("\n");
+  const sections = [];
+  let currentSection = null;
+  let currentCard = null;
+  const introLines = [];
+  let seenFirstSection = false;
+
+  const flushCard = () => {
+    if (currentCard && currentSection) {
+      currentSection.cards.push(currentCard);
+      currentCard = null;
+    }
+  };
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed === "---") continue;
+
+    if (trimmed.startsWith("# ") && !seenFirstSection) {
+      if (titleEl) titleEl.textContent = trimmed.slice(2).trim();
+      continue;
+    }
+
+    if (/^Última atualização:/i.test(trimmed) && !seenFirstSection) {
+      if (updatedEl) updatedEl.textContent = trimmed;
+      continue;
+    }
+
+    if (trimmed.startsWith("## ")) {
+      flushCard();
+      seenFirstSection = true;
+      currentSection = {
+        title: trimmed.slice(3).trim(),
+        cards: []
+      };
+      sections.push(currentSection);
+      continue;
+    }
+
+    if (!seenFirstSection) {
+      introLines.push(trimmed);
+      continue;
+    }
+
+    if (trimmed.startsWith("### ")) {
+      flushCard();
+      currentCard = {
+        title: trimmed.slice(4).trim(),
+        items: []
+      };
+      continue;
+    }
+
+    const bulletMatch = line.match(/^(\s*)-\s+(.*)$/);
+    if (bulletMatch) {
+      if (!currentCard) {
+        currentCard = { title: "", items: [] };
+      }
+      currentCard.items.push({
+        indent: bulletMatch[1].length,
+        text: bulletMatch[2].trim()
+      });
+    }
+  }
+  flushCard();
+
+  if (introEl && introLines.length) {
+    introEl.innerHTML = formatInlineMarkdown(introLines.join(" "));
+  }
+
+  container.innerHTML = sections
+    .map((sec) => {
+      const cardsHtml = sec.cards
+        .map((card) => {
+          const badgeMatch = card.title.match(/^(\d+\.\d+\.?)\s+(.*)$/);
+          const badgeHtml = badgeMatch
+            ? `<div class="news-date">ITEM ${escapeHtml(badgeMatch[1])}</div>`
+            : "";
+          const headingText = badgeMatch ? badgeMatch[2] : card.title;
+          const headingHtml = headingText ? `<h3>${formatInlineMarkdown(headingText)}</h3>` : "";
+          return `<article class="news-card progress-card">${badgeHtml}${headingHtml}${renderListItems(card.items)}</article>`;
+        })
+        .join("");
+      return `<div class="progress-group"><h2 class="progress-section-title">${formatInlineMarkdown(sec.title)}</h2>${cardsHtml}</div>`;
+    })
+    .join("");
+}
+
+async function loadAndRenderProgress(container) {
+  try {
+    const res = await fetch(`PROGRESSO.md?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    renderProgressMarkdown(text);
+  } catch {
+    if (typeof window.PROGRESSO_MD_CONTENT === "string" && window.PROGRESSO_MD_CONTENT.trim()) {
+      renderProgressMarkdown(window.PROGRESSO_MD_CONTENT);
+    } else {
+      container.innerHTML =
+        '<article class="news-card"><p>Não foi possível carregar o arquivo <code>PROGRESSO.md</code>.</p></article>';
+    }
+  }
+}

@@ -18,7 +18,7 @@
   <header class="navbar scrolled" id="navbar">
     <div class="container nav-container">
       <a href="index.html" class="nav-brand" aria-label="Hollow World Início">
-        <img src="assets/logo.jpg" alt="Hollow World Logo" class="nav-logo" />
+        <img src="assets/logo.png" alt="Hollow World Logo" class="nav-logo" />
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Navegação Principal">
@@ -89,13 +89,30 @@
           <p>Adicionamos páginas completas de <a href="privacidade.html" class="text-link">Privacidade (LGPD)</a>, <a href="termos.html" class="text-link">Termos de Uso</a> e <a href="direitos-autorais.html" class="text-link">Direitos Autorais</a> para maior transparência, além da integração com a <a href="https://wiki.shinigamiworld.com/wiki/ShinigamiWorld_Wiki" target="_blank" rel="noopener noreferrer" class="text-link">Wiki Oficial</a>.</p>
         </article>
       </div>
+
+      <section class="progress-changelog" id="progressChangelog" aria-live="polite">
+        <div class="progress-header">
+          <div>
+            <span class="section-kicker">REGISTRO TÉCNICO DO JOGO</span>
+            <h2 class="progress-main-title" id="progressTitle">Registro de Progresso</h2>
+            <p class="progress-intro" id="progressIntro"></p>
+          </div>
+          <span class="progress-updated-badge" id="progressUpdated">Sincronizando...</span>
+        </div>
+
+        <div class="progress-sections" id="progressContainer">
+          <article class="news-card">
+            <p>Carregando registro de progresso...</p>
+          </article>
+        </div>
+      </section>
     </div>
   </main>
 
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="assets/logo.jpg" alt="Hollow World" class="footer-logo" />
+        <img src="assets/logo.png" alt="Hollow World" class="footer-logo" />
         <p>Servidor privado não comercial para jogar com os amigos. Baixe o Launcher oficial para Windows e desperte seu poder Hollow.</p>
       </div>
 
@@ -126,6 +143,7 @@
     </div>
   </footer>
 
+  <script src="progresso-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
